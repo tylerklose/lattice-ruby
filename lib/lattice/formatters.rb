@@ -65,7 +65,9 @@ module Lattice
           "strength" => model.strength,
           "test_count" => result.rows.length,
           "exhaustive_count" => model.exhaustive_count,
-          "reduction" => reduction_label(model.exhaustive_count, result.rows.length),
+          "valid_count" => result.valid_count,
+          "reduction" => reduction_label(baseline(model, result), result.rows.length),
+          "exhaustive" => exhaustive(result),
           "coverage" => last_point ? format("%.1f%%", last_point.cumulative_pct) : "0.0%",
           "seed" => seed
         },
@@ -95,7 +97,9 @@ module Lattice
         "  strength: #{model.strength}",
         "  test_count: #{result.rows.length}",
         "  exhaustive_count: #{model.exhaustive_count}",
-        "  reduction: #{yaml_string(reduction_label(model.exhaustive_count, result.rows.length))}",
+        "  valid_count: #{yaml_scalar(result.valid_count)}",
+        "  reduction: #{yaml_string(reduction_label(baseline(model, result), result.rows.length))}",
+        "  exhaustive: #{yaml_scalar(exhaustive(result))}",
         "  coverage: #{yaml_string(last_point ? format('%.1f%%', last_point.cumulative_pct) : '0.0%')}",
         "  seed: #{seed.nil? ? 'null' : seed}"
       ]
@@ -157,7 +161,29 @@ module Lattice
     end
 
     def headline(model, result)
-      "Lattice — #{result.rows.length} scenarios (from #{thousands(model.exhaustive_count)} possible)"
+      rows = result.rows.length
+      if exhaustive(result)
+        "Lattice — #{rows} scenarios (every valid combination: exhaustive)"
+      elsif !result.valid_count.nil? && result.valid_count != model.exhaustive_count
+        "Lattice — #{rows} scenarios (from #{thousands(result.valid_count)} valid of " \
+          "#{thousands(model.exhaustive_count)} possible)"
+      else
+        "Lattice — #{rows} scenarios (from #{thousands(model.exhaustive_count)} possible)"
+      end
+    end
+
+    # What the rows are a reduction of: the valid rows when they could be counted.
+    def baseline(model, result)
+      result.valid_count.nil? ? model.exhaustive_count : result.valid_count
+    end
+
+    # Whether the rows are every valid combination (nil: too many to count).
+    def exhaustive(result)
+      result.valid_count.nil? ? nil : result.rows.length == result.valid_count
+    end
+
+    def yaml_scalar(value)
+      value.nil? ? "null" : value.to_s
     end
 
     def milestone_lines(result)

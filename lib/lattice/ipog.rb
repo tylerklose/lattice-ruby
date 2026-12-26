@@ -4,7 +4,12 @@ require_relative "constraints"
 
 module Lattice
   CoveragePoint = Data.define(:scenario, :cumulative_pct)
-  GenerationResult = Data.define(:rows, :coverage_curve, :total_valid_tuples)
+  # valid_count: rows valid under the constraints (nil: too many to count).
+  GenerationResult = Data.define(:rows, :coverage_curve, :total_valid_tuples, :valid_count) do
+    def initialize(rows:, coverage_curve:, total_valid_tuples:, valid_count: nil)
+      super
+    end
+  end
   GenerationProgress = Data.define(:event, :scenario, :covered, :total, :cumulative_pct, :uncovered)
 
   # Scenario generation, backed by the Rust engine (Lattice::Engine, built from
@@ -20,6 +25,9 @@ module Lattice
     DEFAULT_CANDIDATES = 16
     SHRINK_STEPS = 1_000_000
     PATIENCE = 10_000
+    # Search steps spent counting the rows valid under the constraints; past it
+    # the count is reported as unknown. Steps, not time, so every machine agrees.
+    VALID_COUNT_BUDGET = 1_000_000
     SEED_MODULUS = 2**64
 
     # `pool_size` is the number of candidate rows built per greedy step.
@@ -60,7 +68,12 @@ module Lattice
         break
       end
 
-      GenerationResult.new(rows: kept.freeze, coverage_curve: curve.freeze, total_valid_tuples: total)
+      GenerationResult.new(
+        rows: kept.freeze,
+        coverage_curve: curve.freeze,
+        total_valid_tuples: total,
+        valid_count: native.count_valid_rows(VALID_COUNT_BUDGET)
+      )
     end
 
     private

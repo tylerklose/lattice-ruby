@@ -45,7 +45,9 @@ class YamlFormatTest < Minitest::Test
         strength: 2
         test_count: 0
         exhaustive_count: 8
+        valid_count: null
         reduction: "inf"
+        exhaustive: null
         coverage: "0.0%"
         seed: null
       coverage_curve: []

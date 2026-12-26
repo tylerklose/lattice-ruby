@@ -75,6 +75,11 @@ impl Model {
             .map_err(|e| to_ruby(ruby, e))
     }
 
+    /// Rows valid under the constraints, or nil past `budget` search steps.
+    fn count_valid_rows(rb_self: &Self, budget: u64) -> Option<u64> {
+        rb_self.0.borrow().count_valid_rows(budget)
+    }
+
     /// Returns [rows ordered by coverage, new tuples per row, valid tuples].
     fn generate(
         ruby: &Ruby,
@@ -110,5 +115,6 @@ fn init(ruby: &Ruby) -> Result<(), Error> {
     model.define_method("feasibility", method!(Model::feasibility, 0))?;
     model.define_method("can_complete?", method!(Model::can_complete, 1))?;
     model.define_method("generate", method!(Model::generate, 4))?;
+    model.define_method("count_valid_rows", method!(Model::count_valid_rows, 1))?;
     Ok(())
 }

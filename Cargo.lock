@@ -84,9 +84,8 @@ dependencies = [
 
 [[package]]
 name = "lattice-engine"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b686b7e557fb3f0246835e631958e8faaa44687e9afc2356ccd85438a952be92"
+version = "0.2.0"
+source = "git+https://github.com/tylerklose/lattice-engine?branch=valid-row-count#251ebe7bdbb561efc74c690c33b1c017c64d303f"
 
 [[package]]
 name = "lattice_native"
