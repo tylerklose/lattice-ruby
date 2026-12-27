@@ -10,5 +10,5 @@ crate-type = ["cdylib"]
 
 [dependencies]
 # Unreleased engine 0.2.0 (count_valid_rows): switch back to `version = "0.2.0"` once it is on crates.io.
-lattice-engine = { version = "0.2.0", default-features = false }
+lattice-engine = { version = "0.2.1", default-features = false }
 magnus = "0.9"
