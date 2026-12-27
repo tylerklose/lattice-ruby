@@ -11,3 +11,5 @@ crate-type = ["cdylib"]
 [dependencies]
 lattice-engine = { version = "0.2.1", default-features = false }
 magnus = "0.9"
+# Ruby 4.1: rb-sys 0.9.130 has no precompiled stable API for 4.1 yet; compile it from C instead.
+rb-sys = { version = "0.9", features = ["stable-api-compiled-fallback"] }
