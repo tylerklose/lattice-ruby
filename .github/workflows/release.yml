@@ -33,6 +33,9 @@ jobs:
           bundler-cache: true
       - name: Compile and test
         run: bundle exec rake test
+        env:
+          # The runner's Ruby 3.2 headers expect `bool` to be built in; bindgen's clang needs it included.
+          BINDGEN_EXTRA_CLANG_ARGS: '-include stdbool.h'
 
   native:
     name: Native gem (${{ matrix.platform }})

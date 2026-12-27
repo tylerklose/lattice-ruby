@@ -1,6 +1,6 @@
 [package]
 name = "lattice_native"
-version = "0.4.1"
+version = "0.4.2"
 edition = "2024"
 publish = false
 
@@ -9,5 +9,5 @@ name = "lattice_native"
 crate-type = ["cdylib"]
 
 [dependencies]
-lattice-engine = { version = "0.1.0", default-features = false }
+lattice-engine = { version = "0.2.1", default-features = false }
 magnus = "0.9"

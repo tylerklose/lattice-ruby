@@ -4,7 +4,9 @@
     "strength": 2,
     "test_count": 7,
     "exhaustive_count": 864,
-    "reduction": "123.4x",
+    "valid_count": 720,
+    "reduction": "102.9x",
+    "exhaustive": false,
     "coverage": "77.0%",
     "seed": 7
   },
